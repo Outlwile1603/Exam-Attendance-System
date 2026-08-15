@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Review - Exam Attendance System</title>
+    <link rel="stylesheet" href="review.css"> <!-- Assuming you named your CSS file review.css -->
+</head>
+<body>
+    <div class="review-container">
+        <h2>Attendance Review</h2>
+        <form action="view_attendance.php" method="get">
+            <label for="exam-session">Select Exam Session:</label>
+            <select id="exam-session" name="exam_session" required>
+                <option value="INFS224">INFS224</option>
+                <option value="INFS223">INFS223</option>
+                <option value="WVES121">WVES121</option>
+                <option value="ACFS121">ACFS121</option>
+            </select>
+            <button type="submit">View Attendance</button>
+        </form>
+
+        <!-- This section will display the list of students who attended -->
+        <div id="attendance-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Number</th>
+                        <th>Initials</th>
+                        <th>Surname</th>
+                        <th>Module</th>
+                        <th>Exam Venue</th>
+                        <th>Seat Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data rows will be dynamically populated by view_attendance.php -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

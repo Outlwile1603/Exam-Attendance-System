@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - Exam Attendance System</title>
+    <link rel="stylesheet" href="att.css"> <!-- Your CSS file -->
+</head>
+<body>
+    <div class="attendance-container">
+        <h2>Mark Attendance</h2>
+        
+        <!-- Show the student number form only if details have not been retrieved -->
+        <?php if (!isset($student)) { ?>
+            <form action="mark_attendance.php" method="post">
+                <label for="student-number">Student Number:</label>
+                <input type="text" id="student-number" name="student_number" required>
+                <button type="submit">Retrieve Details</button>
+            </form>
+        <?php } ?>
+
+        <!-- This section will display student details after retrieval -->
+        <div id="student-details">
+            <?php if (isset($student)) { ?>
+                <p><strong>Module:</strong> <?php echo $student['module']; ?></p>
+                <p><strong>Initials:</strong> <?php echo $student['initials']; ?></p>
+                <p><strong>Surname:</strong> <?php echo $student['surname']; ?></p>
+                <p><strong>Exam Venue:</strong> <?php echo $student['exam_venue']; ?></p>
+                <p><strong>Seat Number:</strong> <?php echo $student['seat_number']; ?></p>
+                
+                <!-- Show only the Confirm Attendance button once details are displayed -->
+                <form action="mark_attendance.php" method="post">
+                    <input type="hidden" name="confirm_student_number" value="<?php echo $student['student_number']; ?>">
+                    <button type="submit" name="confirm_attendance">Confirm Attendance</button>
+                </form>
+            <?php } else if (isset($error)) { ?>
+                <p style="color:red;"><?php echo $error; ?></p>
+            <?php } ?>
+        </div>
+        
+        <!-- Success message -->
+        <?php if (isset($success_message)) { ?>
+            <p style="color:green;"><?php echo $success_message; ?></p>
+        <?php } ?>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f8; /* Light background */
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 80%;
+    max-width: 600px; /* Maximum width of the box */
+    margin: 50px auto; /* Center the container */
+    padding: 20px;
+    background-color: #ffffff; /* White background for the box */
+    border: 1px solid #d1d1d1; /* Light gray border */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+h2 {
+    text-align: center;
+    color: #6a0dad; /* Purple color for heading */
+}
+
+p {
+    color: #333; /* Dark gray for text */
+}
+
+button {
+    display: block;
+    width: 100%; /* Full width */
+    padding: 10px;
+    margin-top: 20px; /* Space above the button */
+    border: none;
+    border-radius: 5px; /* Rounded corners */
+    background-color: #6a0dad; /* Purple background */
+    color: #ffffff; /* White text */
+    font-size: 16px; /* Slightly larger text */
+    cursor: pointer; /* Pointer cursor on hover */
+}
+
+button:hover {
+    background-color: #5e0cad; /* Darker purple on hover */
+}
+
+form {
+    text-align: left; /* Align form text to the left */
+}
+.success-message {
+    background-color: #d4edda; /* Light green background */
+    color: #155724; /* Dark green text */
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #c3e6cb; /* Green border */
+    border-radius: 5px;
+    text-align: center;
+}
